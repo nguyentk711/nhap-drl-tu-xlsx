@@ -34,3 +34,7 @@ Ví dụ:
 ```bash 
 python3 chay.py --ten_hd 'Ôn tập cuối kì I "Giải mã kỳ thi" Buổi 1' --input test_data.xlsx --hk 1
 ```
+
+## Tuong lai
+- Update interface trên web (sử dụng app.py và index.html)
+- Cấu trúc lại code cho gọn gàng
