@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nhập ĐRL từ Excel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 540px;
+      margin: 40px auto;
+      padding: 0 16px;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    h2 { margin-top: 0; }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .hint {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 400;
+    }
+    input, button {
+      width: 100%;
+      padding: 9px 10px;
+      margin-top: 5px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    button {
+      margin-top: 22px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .error {
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Nhập ĐRL từ file Excel</h2>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+      <label for="input_file">File Excel điểm danh (.xlsx)</label>
+      <input id="input_file" type="file" name="input_file" accept=".xlsx" required />
+
+      <label for="sheet_name">Tên sheet điểm danh</label>
+      <input id="sheet_name" type="text" name="sheet_name" value="ĐIỂM DANH" required />
+
+      <label for="ten_hd">Tên hoạt động</label>
+      <input id="ten_hd" type="text" name="ten_hd" placeholder="VD: Hội thao khoa" required />
+
+      <div class="row">
+        <div>
+          <label for="hk">Học kỳ</label>
+          <input id="hk" type="number" name="hk" value="1" min="1" max="3" required />
+        </div>
+        <div>
+          <label for="drl">Điểm rèn luyện</label>
+          <input id="drl" type="number" name="drl" value="5" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="muc_tg">Mục ĐRL người tham gia</label>
+          <input id="muc_tg" type="text" name="muc_tg" value="2.5" inputmode="decimal" />
+        </div>
+        <div>
+          <label for="muc_btc">Mục ĐRL BTC</label>
+          <input id="muc_btc" type="text" name="muc_btc" value="5.8" inputmode="decimal" />
+        </div>
+      </div>
+
+      <label for="template_file">
+        File mẫu (.xlsx) <span class="hint">(không bắt buộc — mặc định dùng mau_output.xlsx)</span>
+      </label>
+      <input id="template_file" type="file" name="template_file" accept=".xlsx" />
+
+      <button type="submit">Tạo &amp; tải file kết quả</button>
+    </form>
+  </div>
+</body>
+</html>
