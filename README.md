@@ -29,3 +29,8 @@ python -m pip install -r requirements.txt
 # 2.2. Chay toan bo chuong trinh
 python chay.py --ten_hd 'nhap_ten_hd' --input 'ten_file_sheet_diem_danh' --hk 1 #hk doi thanh 2 neu la hoc ky 2
 ```
+
+Ví dụ: 
+```bash 
+python3 chay.py --ten_hd 'Ôn tập cuối kì I "Giải mã kỳ thi" Buổi 1' --input test_data.xlsx --hk 1
+```
